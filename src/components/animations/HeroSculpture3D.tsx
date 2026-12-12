@@ -44,83 +44,122 @@ export default function HeroSculpture3D({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = theme === 'dark' ? 1.15 : 1.05;
+    renderer.toneMappingExposure = theme === 'dark' ? 1.18 : 1.08;
 
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, 5.4);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    camera.position.set(0, 0, 6.25);
 
-    // Studio lighting
+    // Multi-point studio lighting for rich 3D depth
     const ambient = new THREE.AmbientLight(
-      theme === 'dark' ? 0xd4b8f4 : 0xf5eff8,
-      theme === 'dark' ? 1.2 : 1.5,
+      theme === 'dark' ? 0xd4b8f4 : 0xf7f2fc,
+      theme === 'dark' ? 1.35 : 1.65,
     );
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6eb, 2.1);
-    keyLight.position.set(4, 5, 5);
+    const keyLight = new THREE.DirectionalLight(0xfffaf3, 2.3);
+    keyLight.position.set(4.5, 5.2, 5.5);
     scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(
+      theme === 'dark' ? 0xd4b8f4 : 0xcab3ee,
+      1.5,
+    );
+    rimLight.position.set(-4, 3, -3);
+    scene.add(rimLight);
 
     const roseLight = new THREE.PointLight(
       theme === 'dark' ? 0xefafc4 : 0xdda3b2,
-      3.2,
+      3.4,
       14,
     );
-    roseLight.position.set(-3.2, -1.8, 3.2);
+    roseLight.position.set(-3.2, -1.8, 3.4);
     scene.add(roseLight);
 
     const lavenderLight = new THREE.PointLight(
       theme === 'dark' ? 0xd4b8f4 : 0x9b79c6,
-      2.6,
+      3.0,
       14,
     );
-    lavenderLight.position.set(3.2, 2.4, 2.5);
+    lavenderLight.position.set(3.2, 2.4, 2.8);
     scene.add(lavenderLight);
 
     const group = new THREE.Group();
     scene.add(group);
 
-    // Flowing sculptural ribbon (translucent lavender glass)
-    const ribbonGeometry = new THREE.TorusKnotGeometry(1.12, 0.29, 180, 32, 2, 3);
+    // Flowing translucent lavender glass sculptural ribbon (fitted cleanly inside frame)
+    const ribbonGeometry = new THREE.TorusKnotGeometry(0.92, 0.24, 200, 36, 2, 3);
     const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: theme === 'dark' ? 0xd4b8f4 : 0xe9e1f8,
-      roughness: 0.16,
-      metalness: 0.05,
-      transmission: 0.72,
-      thickness: 1.1,
-      ior: 1.44,
+      color: theme === 'dark' ? 0xd4b8f4 : 0xeee7fa,
+      roughness: 0.14,
+      metalness: 0.04,
+      transmission: 0.76,
+      thickness: 1.25,
+      ior: 1.46,
       clearcoat: 1,
-      clearcoatRoughness: 0.12,
+      clearcoatRoughness: 0.1,
+      sheen: 0.85,
+      sheenRoughness: 0.35,
+      sheenColor: new THREE.Color(theme === 'dark' ? 0xefafc4 : 0xdda3b2),
       transparent: true,
-      opacity: theme === 'dark' ? 0.88 : 0.92,
+      opacity: theme === 'dark' ? 0.9 : 0.94,
     });
     const ribbonMesh = new THREE.Mesh(ribbonGeometry, glassMaterial);
     group.add(ribbonMesh);
 
-    // Thin champagne-gold orbital rings
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: theme === 'dark' ? 0xdcc29b : 0xc5a276,
-      metalness: 0.82,
-      roughness: 0.24,
+    // Subtle faceted inner crystal prism for added 3D depth
+    const coreGeo = new THREE.OctahedronGeometry(0.42, 0);
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: theme === 'dark' ? 0xefafc4 : 0x613b70,
+      metalness: 0.15,
+      roughness: 0.18,
+      clearcoat: 1,
+      transparent: true,
+      opacity: 0.32,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    group.add(coreMesh);
+
+    // Delicate orbital rings sized cleanly inside frame bounds
+    const plumMat = new THREE.MeshStandardMaterial({
+      color: theme === 'dark' ? 0xd4b8f4 : 0x8d69a6,
+      metalness: 0.72,
+      roughness: 0.22,
     });
 
-    const orbit1Geo = new THREE.TorusGeometry(1.88, 0.013, 16, 128);
-    const orbit1 = new THREE.Mesh(orbit1Geo, goldMat);
-    orbit1.rotation.set(Math.PI / 3.2, Math.PI / 6, 0);
+    const orbit1Geo = new THREE.TorusGeometry(1.48, 0.009, 16, 140);
+    const orbit1 = new THREE.Mesh(orbit1Geo, plumMat);
+    orbit1.rotation.set(Math.PI / 3.1, Math.PI / 6.5, 0);
     group.add(orbit1);
 
-    const orbit2Geo = new THREE.TorusGeometry(2.12, 0.009, 16, 128);
     const roseMat = new THREE.MeshStandardMaterial({
       color: theme === 'dark' ? 0xefafc4 : 0xdda3b2,
-      metalness: 0.55,
-      roughness: 0.32,
+      metalness: 0.65,
+      roughness: 0.25,
     });
+    const orbit2Geo = new THREE.TorusGeometry(1.66, 0.008, 16, 140);
     const orbit2 = new THREE.Mesh(orbit2Geo, roseMat);
-    orbit2.rotation.set(-Math.PI / 3.5, -Math.PI / 5, 0.4);
+    orbit2.rotation.set(-Math.PI / 3.4, -Math.PI / 5.2, 0.4);
     group.add(orbit2);
+
+    // Orbiting 3D pearl nodes attached to the orbital rings
+    const nodeGeo = new THREE.SphereGeometry(0.038, 20, 20);
+    const nodeMat = new THREE.MeshPhysicalMaterial({
+      color: theme === 'dark' ? 0xdcc29b : 0xc5a276,
+      metalness: 0.75,
+      roughness: 0.18,
+      clearcoat: 1,
+    });
+    const pearl1 = new THREE.Mesh(nodeGeo, nodeMat);
+    pearl1.position.set(1.48, 0, 0);
+    orbit1.add(pearl1);
+
+    const pearl2 = new THREE.Mesh(nodeGeo, nodeMat);
+    pearl2.position.set(-1.66, 0, 0);
+    orbit2.add(pearl2);
 
     let rafId = 0;
     const clock = new THREE.Clock();
@@ -129,16 +168,19 @@ export default function HeroSculpture3D({
       rafId = window.requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      ribbonMesh.rotation.y = t * 0.18;
-      ribbonMesh.rotation.x = Math.sin(t * 0.24) * 0.16;
+      ribbonMesh.rotation.y = t * 0.22;
+      ribbonMesh.rotation.x = Math.sin(t * 0.28) * 0.18;
 
-      orbit1.rotation.z = t * 0.12;
-      orbit2.rotation.z = -t * 0.09;
+      coreMesh.rotation.y = -t * 0.35;
+      coreMesh.rotation.z = t * 0.16;
 
-      const targetX = pointerRef.current.y * 0.24;
-      const targetY = pointerRef.current.x * 0.32;
-      group.rotation.x += (targetX - group.rotation.x) * 0.06;
-      group.rotation.y += (targetY - group.rotation.y) * 0.06;
+      orbit1.rotation.z = t * 0.24;
+      orbit2.rotation.z = -t * 0.19;
+
+      const targetX = pointerRef.current.y * 0.26;
+      const targetY = pointerRef.current.x * 0.34;
+      group.rotation.x += (targetX - group.rotation.x) * 0.07;
+      group.rotation.y += (targetY - group.rotation.y) * 0.07;
 
       renderer?.render(scene, camera);
     };
@@ -161,9 +203,13 @@ export default function HeroSculpture3D({
       resizeObserver.disconnect();
       ribbonGeometry.dispose();
       glassMaterial.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
       orbit1Geo.dispose();
       orbit2Geo.dispose();
-      goldMat.dispose();
+      nodeGeo.dispose();
+      nodeMat.dispose();
+      plumMat.dispose();
       roseMat.dispose();
       renderer?.dispose();
       if (container.contains(renderer?.domElement ?? null)) {
@@ -178,10 +224,11 @@ export default function HeroSculpture3D({
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[2rem] border border-borderSubtle bg-bgSurface/65 backdrop-blur-sm shadow-editorial"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[2rem] border border-borderSubtle bg-bgSurface/70 backdrop-blur-md shadow-elevated"
       style={{
         background:
           'radial-gradient(circle at 26% 24%, var(--hero-glow-lavender), transparent 64%), radial-gradient(circle at 78% 76%, var(--hero-glow-rose), transparent 58%), var(--bg-surface)',
+        boxShadow: 'var(--shadow-elevated), var(--surface-bevel)',
       }}
     >
       <div
@@ -190,22 +237,23 @@ export default function HeroSculpture3D({
         aria-hidden="true"
       />
 
-      {/* Subtle centered SS glass seal */}
+      {/* Centered floating 3D glass medallion */}
       <div
-        className="pointer-events-none relative z-10 flex flex-col items-center justify-center rounded-full border border-borderSubtle/80 bg-bgSurface/60 p-7 backdrop-blur-md shadow-soft transition-transform duration-300 ease-out"
+        className="pointer-events-none relative z-10 flex flex-col items-center justify-center rounded-full border border-borderSubtle/90 bg-bgSurface/65 p-6 sm:p-7 backdrop-blur-md shadow-elevated transition-transform duration-300 ease-out"
         style={{
-          transform: `translate3d(${tiltX * -6}px, ${tiltY * -6}px, 0)`,
+          transform: `translate3d(${tiltX * -8}px, ${tiltY * -8}px, 32px)`,
+          boxShadow: 'var(--shadow-elevated), var(--surface-bevel)',
         }}
       >
-        <SSMonogram size={76} framed />
+        <SSMonogram size={72} framed />
       </div>
 
-      {/* Architectural corner captions */}
-      <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full border border-borderSubtle/70 bg-bgSurface/75 px-3 py-1 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] uppercase text-textPrimary">
-        <span className="h-1.5 w-1.5 rounded-full bg-champagneGold" />
+      {/* Architectural corner badges */}
+      <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full border border-borderSubtle/80 bg-bgSurface/80 px-3 py-1 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] uppercase text-textPrimary shadow-soft">
+        <span className="h-1.5 w-1.5 rounded-full bg-royalPlum" />
         <span>Portfolio · 2026</span>
       </div>
-      <div className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-borderSubtle/70 bg-bgSurface/75 px-3 py-1 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] uppercase text-textPrimary">
+      <div className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-borderSubtle/80 bg-bgSurface/80 px-3 py-1 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] uppercase text-textPrimary shadow-soft">
         Vijayawada · CSE 9.0
       </div>
     </div>

@@ -12,6 +12,7 @@ import {
 import { portfolioData } from '@/data/portfolio';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { MagneticWrapper } from '@/components/common/MagneticButton';
+import { TiltCard3D } from '@/components/common/TiltCard3D';
 import { HeroSculptureFallback } from '@/components/animations/HeroSculptureFallback';
 import type { ThemeMode } from '@/types/portfolio';
 
@@ -69,7 +70,7 @@ export function HeroSection({ theme, onOpenResume }: HeroSectionProps) {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-[calc(100svh-1rem)] pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-20 flex flex-col justify-between overflow-x-clip"
+      className="relative min-h-[100svh] pt-24 pb-8 sm:pt-28 lg:pt-28 lg:pb-10 flex flex-col justify-between overflow-x-clip"
     >
       {/* Ambient soft background halo */}
       <div
@@ -82,16 +83,16 @@ export function HeroSection({ theme, onOpenResume }: HeroSectionProps) {
       />
 
       <div className="editorial-container relative z-10 my-auto">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Side (~55% / 7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 14 }}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2.5"
             >
-              <span className="h-[1px] w-7 bg-champagneGold" />
+              <span className="h-[1.5px] w-7 rounded-full bg-royalPlum/60" />
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-royalPlum">
                 {portfolioData.brand.greeting}
               </span>
@@ -219,11 +220,11 @@ export function HeroSection({ theme, onOpenResume }: HeroSectionProps) {
             onPointerLeave={handlePointerLeave}
             className="lg:col-span-5"
           >
-            <div className="relative mx-auto aspect-[4/4.6] w-full max-w-[430px] p-3">
-              {/* Decorative offset architectural gold hairline frame */}
+            <TiltCard3D maxTilt={4} className="mx-auto aspect-[4/4.35] w-full max-w-[410px] rounded-[2.2rem] p-2.5">
+              {/* Soft layered 3D ambient backplate */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-[2.25rem] border border-champagneGold/45"
+                className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-[2.25rem] border border-borderSubtle/80 bg-softLavender/25"
               />
               {allow3D ? (
                 <Suspense
@@ -240,13 +241,13 @@ export function HeroSection({ theme, onOpenResume }: HeroSectionProps) {
               ) : (
                 <HeroSculptureFallback tiltX={tilt.x} tiltY={tilt.y} />
               )}
-            </div>
+            </TiltCard3D>
           </motion.div>
         </div>
       </div>
 
       {/* Subtle scroll-down indicator */}
-      <div className="editorial-container relative z-10 mt-10 flex justify-center lg:justify-start">
+      <div className="editorial-container relative z-10 mt-6 flex justify-center lg:justify-start">
         <a
           href="#about"
           onClick={(e) => {

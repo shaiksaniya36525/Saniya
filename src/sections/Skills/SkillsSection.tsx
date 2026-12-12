@@ -237,10 +237,10 @@ export function SkillsSection({
                 onClick={() => onSelectSkill(skill)}
                 aria-pressed={isSelected}
                 className={cn(
-                  'group flex min-h-[64px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all',
+                  'group flex min-h-[64px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200',
                   isSelected
-                    ? 'border-royalPlum bg-softLavender/65 shadow-soft'
-                    : 'border-borderSubtle bg-bgSurface hover:-translate-y-0.5 hover:border-champagneGold',
+                    ? 'border-royalPlum bg-softLavender/65 shadow-editorial -translate-y-0.5'
+                    : 'border-borderSubtle bg-bgSurface shadow-[var(--shadow-soft),var(--surface-bevel)] hover:-translate-y-1 hover:border-champagneGold hover:shadow-elevated active:translate-y-0',
                 )}
               >
                 <div className="flex items-center gap-3 min-w-0">

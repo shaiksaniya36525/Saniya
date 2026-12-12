@@ -72,7 +72,7 @@ export function FooterSection() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-borderSubtle/80 pt-6 text-xs text-textSecondary sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {year} {portfolioData.brand.name}. All rights reserved.
+            © {year} {portfolioData.brand.name}. All rights reserved. · Developed by Saniya
           </span>
           <span className="font-mono">
             {portfolioData.brand.location}

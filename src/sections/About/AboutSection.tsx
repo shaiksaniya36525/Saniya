@@ -1,6 +1,7 @@
 import { portfolioData } from '@/data/portfolio';
 import { Reveal } from '@/components/animations/Reveal';
 import { CountUpNumber } from '@/components/animations/CountUpNumber';
+import { TiltCard3D } from '@/components/common/TiltCard3D';
 import { Award, Sparkles } from 'lucide-react';
 
 export function AboutSection() {
@@ -64,7 +65,8 @@ export function AboutSection() {
           <div className="lg:col-span-5 space-y-4">
             {about.highlights.map((item, idx) => (
               <Reveal key={item.id} delay={0.08 * idx}>
-                <article className="editorial-card rounded-3xl p-6 sm:p-7">
+                <TiltCard3D maxTilt={2.6} className="rounded-3xl">
+                  <article className="editorial-card rounded-3xl p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-textPrimary">
@@ -111,7 +113,8 @@ export function AboutSection() {
                       </span>
                     )}
                   </div>
-                </article>
+                  </article>
+                </TiltCard3D>
               </Reveal>
             ))}
           </div>

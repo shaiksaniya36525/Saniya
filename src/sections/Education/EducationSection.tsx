@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, Calendar, GraduationCap, MapPin, Sparkles } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import { Reveal } from '@/components/animations/Reveal';
+import { TiltCard3D } from '@/components/common/TiltCard3D';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -76,7 +77,8 @@ export function EducationSection() {
 
               {portfolioData.education.map((edu) => (
                 <Reveal key={edu.id}>
-                  <article className="relative editorial-card rounded-3xl p-6 sm:p-8">
+                  <TiltCard3D maxTilt={2.2} className="rounded-3xl">
+                    <article className="relative editorial-card rounded-3xl p-6 sm:p-8">
                     {/* Timeline Node */}
                     <span
                       aria-hidden="true"
@@ -147,7 +149,8 @@ export function EducationSection() {
                         </li>
                       ))}
                     </ul>
-                  </article>
+                    </article>
+                  </TiltCard3D>
                 </Reveal>
               ))}
             </div>

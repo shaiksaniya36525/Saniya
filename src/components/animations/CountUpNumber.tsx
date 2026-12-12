@@ -12,7 +12,7 @@ export function CountUpNumber({
   value,
   decimals = 0,
   suffix = '',
-  durationMs = 780,
+  durationMs = 420,
 }: CountUpNumberProps) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
@@ -40,7 +40,9 @@ export function CountUpNumber({
           const elapsed = now - start;
           const t = Math.min(1, elapsed / durationMs);
           const eased = 1 - Math.pow(1 - t, 3);
-          setDisplay((value * eased).toFixed(decimals));
+          setDisplay(
+            t >= 0.96 ? value.toFixed(decimals) : (value * eased).toFixed(decimals),
+          );
           if (t < 1) {
             requestAnimationFrame(step);
           } else {

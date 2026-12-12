@@ -77,27 +77,27 @@ export function Navbar({
         shouldHide ? '-translate-y-full' : 'translate-y-0',
       )}
     >
-      {/* Thin reading progress bar */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full bg-transparent"
-      >
-        <div
-          className="h-full origin-left bg-gradient-to-r from-champagneGold via-royalPlum to-dustyRose transition-transform duration-150"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-      </div>
-
       <div className="editorial-container pt-3 pb-2">
         <nav
           aria-label="Primary Navigation"
           className={cn(
-            'flex items-center justify-between rounded-full border px-3.5 py-2 sm:px-5 transition-all duration-300',
+            'relative overflow-hidden flex items-center justify-between rounded-full border px-3.5 py-2 sm:px-5 transition-all duration-300',
             scrollY > 24 || mobileOpen
               ? 'border-borderSubtle bg-[var(--nav-bg)] shadow-editorial backdrop-blur-lg'
               : 'border-borderSubtle/70 bg-[var(--nav-bg)]/75 backdrop-blur-md',
           )}
         >
+          {scrollY > 60 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-5 bottom-0 h-[1.5px] overflow-hidden rounded-full bg-borderSubtle/40"
+            >
+              <div
+                className="h-full origin-left bg-gradient-to-r from-royalPlum via-dustyRose to-royalPlum transition-transform duration-150"
+                style={{ transform: `scaleX(${progress})` }}
+              />
+            </div>
+          )}
           {/* Left: SS Monogram + Shaik Saniya */}
           <a
             href="#home"

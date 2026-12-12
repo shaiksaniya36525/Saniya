@@ -9,6 +9,7 @@ import {
 import type { ProjectItem } from '@/types/portfolio';
 import { cn } from '@/utils/cn';
 import { Reveal } from '@/components/animations/Reveal';
+import { TiltCard3D } from '@/components/common/TiltCard3D';
 
 interface ProjectShowcaseProps {
   project: ProjectItem;
@@ -52,7 +53,8 @@ export function ProjectShowcase({
               reversed ? 'lg:order-2' : 'lg:order-1',
             )}
           >
-            <div className="group overflow-hidden rounded-2xl border border-borderSubtle bg-bgSecondary/80 shadow-soft">
+            <TiltCard3D maxTilt={2.8} className="rounded-2xl">
+              <div className="group overflow-hidden rounded-2xl border border-borderSubtle bg-bgSecondary/80 shadow-elevated">
               {/* Browser Chrome */}
               <div className="flex items-center justify-between gap-3 border-b border-borderSubtle bg-bgSurface/90 px-4 py-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -148,7 +150,8 @@ export function ProjectShowcase({
                   </div>
                 )}
               </button>
-            </div>
+              </div>
+            </TiltCard3D>
           </div>
 
           {/* Editorial Content Column */}
