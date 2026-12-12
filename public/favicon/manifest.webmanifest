@@ -1,0 +1,21 @@
+{
+  "name": "Shaik Saniya — Portfolio",
+  "short_name": "Shaik Saniya",
+  "description": "Computer Science Engineering student and aspiring Software Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFAF8",
+  "theme_color": "#613B70",
+  "icons": [
+    {
+      "src": "/favicon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

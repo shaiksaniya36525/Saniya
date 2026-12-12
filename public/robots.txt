@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaiksaniya.vercel.app/sitemap.xml

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Shaik Saniya | Aspiring Software Developer &amp; CSE Student</title>
+    <meta
+      name="description"
+      content="Explore Shaik Saniya's software development portfolio, featuring web applications, programming skills, academic achievements and certifications."
+    />
+    <meta name="theme-color" content="#613B70" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shaik Saniya | Aspiring Software Developer &amp; CSE Student" />
+    <meta
+      property="og:description"
+      content="Explore Shaik Saniya's software development portfolio, featuring web applications, programming skills, academic achievements and certifications."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shaik Saniya | Aspiring Software Developer &amp; CSE Student" />
+    <meta
+      name="twitter:description"
+      content="Explore Shaik Saniya's software development portfolio, featuring web applications, programming skills, academic achievements and certifications."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <script>
+      (function () {
+        try {
+          var key = 'saniya-portfolio-theme';
+          var saved = window.localStorage.getItem(key);
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia &&
+                  window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
