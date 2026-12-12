@@ -454,9 +454,9 @@ export const portfolioData: PortfolioConfig = {
       issuer: 'NPTEL – IIT Madras',
       dateOrDuration: 'January – April 2026',
       score: '76%',
-      recognition: 'Elite',
+      recognition: 'Elite Silver',
       summary:
-        'Completed the NPTEL certification offered by IIT Madras with a 76% score and Elite recognition, focusing on computational thinking and problem solving with Python.',
+        'Completed the NPTEL certification offered by IIT Madras with a 76% score and Elite Silver recognition, focusing on computational thinking and problem solving with Python.',
       topics: ['Python Fundamentals', 'Computational Thinking', 'Problem Solving'],
     },
     {
@@ -466,8 +466,9 @@ export const portfolioData: PortfolioConfig = {
       issuer: 'NPTEL – IIT Kharagpur',
       dateOrDuration: 'July – October 2025',
       score: '60%',
+      recognition: 'Elite',
       summary:
-        'Completed the NPTEL course offered by IIT Kharagpur covering object-oriented programming principles and core Java syntax.',
+        'Completed the NPTEL course offered by IIT Kharagpur with Elite recognition, covering object-oriented programming principles and core Java syntax.',
       topics: ['Object-Oriented Programming', 'Core Java', 'Control Flow & Classes'],
     },
     {

@@ -124,10 +124,12 @@ All portfolio content lives in a single typed file: [`src/data/portfolio.ts`](sr
 - Update the `screenshots` array on each project inside `src/data/portfolio.ts`.
 - If a project has no screenshots (`screenshots: []`), `ProjectShowcase` automatically renders an editorial typography cover.
 
-### 3. Adding Certificate Images & Verification Links
-- Place certificate images in `public/certificates/` (e.g., `/certificates/nptel-python.webp`).
-- Add `certificateImage: '/certificates/nptel-python.webp'` and/or `verificationUrl: 'https://...'` on the matching certification item in `src/data/portfolio.ts`.
-- The expandable certification cards will automatically activate the **Preview Certificate** lightbox button and **Verify Credential** link.
+### 3. Adding or Updating Certificates
+- Certificate entries and gallery metadata live in [`src/data/certificates.ts`](src/data/certificates.ts).
+- Place privacy-safe WebP assets under `public/certificates/thumbnails/` (lightweight gallery cards) and `public/certificates/full/` (high-resolution document viewer).
+- **Privacy reminder:** Always redact college/examination roll numbers and sensitive QR verification tokens in public display copies before placing files in `public/certificates/`.
+- Add a new `Certificate` object to `RAW_CERTIFICATES` in `src/data/certificates.ts` (`isPublished: true`, unique `id`, `priority` order). Total counts, category filter tabs, and viewer navigation update automatically with zero component changes.
+- Only set `featured: true` on the single certificate showcased on the homepage; if omitted, the highest-priority published entry is chosen automatically.
 
 ### 4. Adding a Personal Portrait (Optional)
 - Currently the Hero section renders a custom `Three.js` lavender-glass sculptural composition with the `SS` monogram (and SVG fallback on mobile/reduced-motion).
